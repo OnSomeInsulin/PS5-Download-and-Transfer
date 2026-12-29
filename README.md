@@ -8,7 +8,7 @@
 
 I got tired of starting large downloads directly on my console, coming back hours later and finding that the downloader had stopped and was waiting for me to press Retry. I wanted a more reliable way to manage long-running downloads on my PC, then transfer the completed files to my console without having to juggle a browser, an archive extractor and an FTP client.
 
-PS5 Download & Transfer combines those steps into one app. It is designed for your own files, homebrew and other content you are authorised to download and transfer. It does not include games, ROMs, licenses, or an installer for console software.
+PS5 Download & Transfer combines those steps into one app. It is designed for downloading and transferring.
 
 ## Features
 
@@ -180,14 +180,3 @@ The app stores settings, source configuration, download/transfer history and its
 FTP is not encrypted. Use a trusted local network; do not expose your console FTP server to the public internet. The EXE is currently unsigned; download only from the official Releases page and respect Windows security warnings. Verify the publisher and release integrity before running.
 
 This is an independent utility, not affiliated with Sony or PlayStation. Use it only for content and devices you are authorised to access.
-
-## For maintainers
-
-The source-list JSON is a configuration object with a sources array. Each source has a name and an address containing an absolute local path or an HTTP(S) JSON endpoint. A compatible catalog contains a packages array, with title, titleId and downloadLinks records (name and URL) and optional description, category, version, creation date and size metadata. Use only catalog data you are authorised to distribute.
-
-- Set `APP_VERSION` in `update_config.py` before each release; the version label and updater use this single value.
-- The official repository is `OnSomeInsulin/PS5-Download-and-Transfer`.
-- Build from source in Windows x64 with Python 3.11, Tkinter and PyInstaller 6.22.3 using `Build EXE.ps1`. The output is in `dist`.
-- Publish a stable GitHub Release tagged `v1.0.0` (or the matching incremented release version), marked latest, with an asset named exactly `PS5-Download-and-Transfer.exe`.
-- Local regression tests use synthetic files and a local FTP fixture; install `pyftpdlib` in the test environment and run `py -3 -m unittest -v test_ps5_transfer test_source_config test_updater`. Use a disposable `PS5_DOWNLOAD_TRANSFER_DATA_DIR` in development to avoid touching real settings.
-- The packaged EXE supports an isolated `--self-test <report.json>` mode for local smoke testing. Code signing is recommended for public distribution.
